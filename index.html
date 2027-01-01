@@ -1,37 +1,147 @@
 HTML
+
 <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پښتو جنتري 2027</title>
+<title>پښتو جنتري ۲۰۲۷</title>
 <style>
 body {
   font-family: sans-serif;
+  background: #eef2f7;
+  margin: 0;
+  padding: 15px;
   text-align: center;
-  background: #f1f5f9;
-  padding: 20px;
+  color: #1e293b;
 }
+header {
+  background: #075985;
+  color: white;
+  padding: 22px 10px;
+  border-radius: 15px;
+}
+h1 { margin: 5px; }
 .card {
   background: white;
-  padding: 25px;
+  padding: 18px;
+  margin-top: 15px;
   border-radius: 15px;
-  max-width: 400px;
-  margin: auto;
+  box-shadow: 0 3px 12px #0001;
 }
-h1 {color: #087f5b;}
+#date {
+  font-size: 23px;
+  font-weight: bold;
+  color: #075985;
+}
+button {
+  background: #075985;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  margin: 5px;
+  font-size: 16px;
+}
+select {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+footer {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 13px;
+}
 </style>
 </head>
 <body>
+
+<header>
+<h1>پښتو جنتري</h1>
+<h3>کال ۲۰۲۷ میلادي</h3>
+</header>
+
 <div class="card">
-<h1>پښتو جنتري ۲۰۲۷</h1>
-<h2>د رحمت الله رحماني جنتري</h2>
-<p>ښه راغلاست!</p>
-<p id="date"></p>
+<h2>نننۍ نېټه</h2>
+<div id="date"></div>
+<div id="clock"></div>
 </div>
+
+<div class="card">
+<h2>میاشتنۍ جنتري</h2>
+<select id="month" onchange="showCalendar()"></select>
+<div id="calendar"></div>
+</div>
+
+<div class="card">
+<h3>د جنتري معلومات</h3>
+<p>میلادي کال: ۲۰۲۷</p>
+<p>د پښتو ژبې لپاره ځانګړې جنتري</p>
+</div>
+
+<footer>
+جوړوونکی: ډاکټر رحمت الله رحماني
+<br>
+افغانستان
+</footer>
+
 <script>
-document.getElementById("date").innerText =
-new Date().toLocaleDateString("ps-AF");
+const months = [
+"جنوري","فبروري","مارچ","اپرېل",
+"مې","جون","جولای","اګست",
+"سپتمبر","اکتوبر","نومبر","دسمبر"
+];
+
+const days = [
+"شنبه","یکشنبه","دوشنبه","سه شنبه",
+"چهارشنبه","پنجشنبه","جمعه"
+];
+
+const select = document.getElementById("month");
+
+months.forEach((m,i)=>{
+let option=document.createElement("option");
+option.value=i;
+option.textContent=m;
+select.appendChild(option);
+});
+
+function showCalendar(){
+let m=Number(select.value);
+let year=2027;
+let first=new Date(year,m,1).getDay();
+let count=new Date(year,m+1,0).getDate();
+let html="<table style='width:100%;border-collapse:collapse'><tr>";
+
+days.forEach(d=>{
+html+="<th style='padding:8px;background:#dbeafe'>"+d+"</th>";
+});
+html+="</tr><tr>";
+
+let start=(first+1)%7;
+for(let i=0;i<start;i++) html+="<td></td>";
+
+for(let d=1;d<=count;d++){
+if((start+d-1)%7===0 && d!==1) html+="</tr><tr>";
+html+="<td style='padding:12px;border:1px solid #ddd'>"+d+"</td>";
+}
+html+="</tr></table>";
+document.getElementById("calendar").innerHTML=html;
+}
+
+function update(){
+let now=new Date();
+document.getElementById("date").textContent=
+now.toLocaleDateString("ps-AF",{
+year:"numeric",month:"long",day:"numeric"
+});
+document.getElementById("clock").textContent=
+now.toLocaleTimeString("ps-AF");
+}
+showCalendar();
+update();
+setInterval(update,1000);
 </script>
 </body>
 </html>

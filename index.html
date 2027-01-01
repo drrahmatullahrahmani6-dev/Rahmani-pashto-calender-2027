@@ -4,144 +4,144 @@ HTML
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>پښتو جنتري ۲۰۲۷</title>
 <style>
-body {
-  font-family: sans-serif;
-  background: #eef2f7;
-  margin: 0;
-  padding: 15px;
-  text-align: center;
-  color: #1e293b;
+body{
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ text-align:center;
+ margin:0;padding:15px;
 }
-header {
-  background: #075985;
-  color: white;
-  padding: 22px 10px;
-  border-radius: 15px;
+h2{color:#075985}
+.card{
+ background:white;
+ max-width:520px;
+ margin:auto;
+ padding:15px;
+ border-radius:15px;
+ box-shadow:0 3px 12px #0002;
 }
-h1 { margin: 5px; }
-.card {
-  background: white;
-  padding: 18px;
-  margin-top: 15px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0001;
+button{
+ background:#075985;color:white;
+ border:0;padding:10px 18px;
+ border-radius:8px;margin:5px;
+ font-size:16px;
 }
-#date {
-  font-size: 23px;
-  font-weight: bold;
-  color: #075985;
+#month{font-size:21px;font-weight:bold;color:#075985}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:4px;margin-top:12px;
 }
-button {
-  background: #075985;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 9px;
-  margin: 5px;
-  font-size: 16px;
+.cell{
+ background:#f1f5f9;
+ padding:10px 2px;
+ border-radius:6px;
+ font-size:14px;
 }
-select {
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 16px;
-}
-footer {
-  margin-top: 20px;
-  color: #64748b;
-  font-size: 13px;
-}
+.head{background:#dbeafe;font-weight:bold}
+.friday{color:red;font-weight:bold;background:#fee2e2}
+.today{background:#bbf7d0;border:2px solid #15803d}
+#date{font-weight:bold;color:#166534;margin:12px}
 </style>
 </head>
 <body>
-
-<header>
-<h1>پښتو جنتري</h1>
-<h3>کال ۲۰۲۷ میلادي</h3>
-</header>
-
 <div class="card">
-<h2>نننۍ نېټه</h2>
+<h2>📅 پښتو جنتري ۲۰۲۷</h2>
 <div id="date"></div>
-<div id="clock"></div>
+<button onclick="change(-1)">مخکینۍ میاشت</button>
+<button onclick="change(1)">راتلونکې میاشت</button>
+<div id="month"></div>
+<div class="grid" id="calendar"></div>
 </div>
-
-<div class="card">
-<h2>میاشتنۍ جنتري</h2>
-<select id="month" onchange="showCalendar()"></select>
-<div id="calendar"></div>
-</div>
-
-<div class="card">
-<h3>د جنتري معلومات</h3>
-<p>میلادي کال: ۲۰۲۷</p>
-<p>د پښتو ژبې لپاره ځانګړې جنتري</p>
-</div>
-
-<footer>
-جوړوونکی: ډاکټر رحمت الله رحماني
-<br>
-افغانستان
-</footer>
 
 <script>
-const months = [
-"جنوري","فبروري","مارچ","اپرېل",
-"مې","جون","جولای","اګست",
-"سپتمبر","اکتوبر","نومبر","دسمبر"
+const months=[
+"مرغومی","سلواغه","کب","وری","غویی","غبرګولی",
+"چنګاښ","زمری","وږی","تله","لړم","لیندۍ"
 ];
 
-const days = [
-"شنبه","یکشنبه","دوشنبه","سه شنبه",
-"چهارشنبه","پنجشنبه","جمعه"
-];
+const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه",
+"چهارشنبه","پنجشنبه","جمعه"];
 
-const select = document.getElementById("month");
+const start=new Date(2027,0,1);
+let view=new Date(2027,0,1);
 
-months.forEach((m,i)=>{
-let option=document.createElement("option");
-option.value=i;
-option.textContent=m;
-select.appendChild(option);
-});
-
-function showCalendar(){
-let m=Number(select.value);
-let year=2027;
-let first=new Date(year,m,1).getDay();
-let count=new Date(year,m+1,0).getDate();
-let html="<table style='width:100%;border-collapse:collapse'><tr>";
-
-days.forEach(d=>{
-html+="<th style='padding:8px;background:#dbeafe'>"+d+"</th>";
-});
-html+="</tr><tr>";
-
-let start=(first+1)%7;
-for(let i=0;i<start;i++) html+="<td></td>";
-
-for(let d=1;d<=count;d++){
-if((start+d-1)%7===0 && d!==1) html+="</tr><tr>";
-html+="<td style='padding:12px;border:1px solid #ddd'>"+d+"</td>";
-}
-html+="</tr></table>";
-document.getElementById("calendar").innerHTML=html;
+function getSolar(date){
+ let gy=date.getFullYear()-1600;
+ let gm=date.getMonth();
+ let gd=date.getDate();
+ let gdn=365*gy+
+ Math.floor((gy+3)/4)-
+ Math.floor((gy+99)/100)+
+ Math.floor((gy+399)/400);
+ const md=[31,28,31,30,31,30,31,31,30,31,30,31];
+ for(let i=0;i<gm;i++)gdn+=md[i];
+ if(gm>1 && ((date.getFullYear()%4===0 &&
+ (date.getFullYear()%100!==0 ||
+ date.getFullYear()%400===0))))gdn++;
+ gdn+=gd-1;
+ let jdn=gdn-79;
+ let cycle=Math.floor(jdn/12053);
+ jdn%=12053;
+ let jy=979+33*cycle+4*Math.floor(jdn/1461);
+ jdn%=1461;
+ if(jdn>=366){
+ jy+=Math.floor((jdn-1)/365);
+ jdn=(jdn-1)%365;
+ }
+ let jm,jd;
+ if(jdn<186){jm=1+Math.floor(jdn/31);jd=1+jdn%31;}
+ else{jdn-=186;jm=7+Math.floor(jdn/30);jd=1+jdn%30;}
+ return {y:jy,m:jm,d:jd};
 }
 
-function update(){
-let now=new Date();
-document.getElementById("date").textContent=
-now.toLocaleDateString("ps-AF",{
-year:"numeric",month:"long",day:"numeric"
-});
-document.getElementById("clock").textContent=
-now.toLocaleTimeString("ps-AF");
+function render(){
+ const d=getSolar(view);
+ document.getElementById("month").innerText=
+ months[d.m-1]+" "+d.y;
+ document.getElementById("date").innerText=
+ "نن: "+getSolar(new Date()).d+" "+
+ months[getSolar(new Date()).m-1]+" "+
+ getSolar(new Date()).y;
+
+ const cal=document.getElementById("calendar");
+ cal.innerHTML="";
+ days.forEach(x=>{
+ let e=document.createElement("div");
+ e.className="cell head";
+ e.innerText=x;
+ cal.appendChild(e);
+ });
+
+ const first=new Date(view.getFullYear(),view.getMonth(),1);
+ let offset=(first.getDay()+1)%7;
+ let count=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+
+ for(let i=0;i<offset;i++){
+ let e=document.createElement("div");
+ cal.appendChild(e);
+ }
+
+ for(let day=1;day<=count;day++){
+ let current=new Date(view.getFullYear(),view.getMonth(),day);
+ let solar=getSolar(current);
+ let e=document.createElement("div");
+ e.className="cell";
+ e.innerHTML=day+"<br><small>"+solar.d+"</small>";
+ if(current.getDay()===5)e.classList.add("friday");
+ if(current.toDateString()===new Date().toDateString())
+ e.classList.add("today");
+ cal.appendChild(e);
+ }
 }
-showCalendar();
-update();
-setInterval(update,1000);
+
+function change(n){
+ view.setMonth(view.getMonth()+n);
+ render();
+}
+render();
 </script>
 </body>
 </html>
